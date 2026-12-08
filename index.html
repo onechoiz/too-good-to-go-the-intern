@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Too Good To Go &amp; The Intern · ECY</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Caveat;src:url(media/caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(media/dmsans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(media/fraunces.woff2) format("woff2");font-style:italic;font-weight:400 700;font-display:swap}
+:root{--rose:#d63f6e;--rose-l:#f4a0b8;--rose-bg:#fff0f5;--sage:#4a7c59;--sage-l:#b8d4bf;--sage-bg:#f4faf6;--terra:#c1440e;--terra-l:#f4b89e;--terra-bg:#fff8f5;--plum:#6b3fa0;--plum-l:#c4a8e8;--plum-bg:#f8f4ff;--gold:#8a6408;--gold-l:#f0d080;--gold-bg:#fffdf0;--navy:#1e2a4a;--cream:#fdf8f0;--grid:#ece4d8;--white:#fff;--ink:#2a1f14;--ink-l:#715e50;--shadow:4px 4px 0 #2a1f1414}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background-color:var(--cream);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:30px 30px;font:400 16px/1.65 "DM Sans",system-ui,sans-serif}
+h1,h2,h3,h4,summary{font-family:Caveat,"Noteworthy",cursive;line-height:1.12}
+h1{font-size:clamp(39px,7vw,62px);margin:3px 0 9px}h1 span,.section-colour{color:var(--terra)}
+h2{font-size:clamp(31px,5vw,42px);margin:3px 0 7px}h3{font-size:28px;margin:0 0 8px}h4{font-size:22px;margin:0 0 7px}
+p{margin:0 0 11px}p:last-child{margin-bottom:0}
+a{color:#155695;text-underline-offset:3px}
+button{font:700 21px/1.15 Caveat,"Noteworthy",cursive;color:var(--ink);border:2px solid var(--grid);background:var(--white);border-radius:24px;min-height:44px;padding:7px 16px;cursor:pointer;text-align:center}
+button:hover:not(:disabled){background:var(--gold-bg);border-color:var(--gold)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #155695;outline-offset:3px}
+summary{font-size:23px;font-weight:700;cursor:pointer}
+.prog{position:fixed;inset:0 0 auto;height:6px;background:var(--grid);z-index:4}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--terra),var(--gold-l),var(--sage));width:20%;transition:width .22s}
+.brand-row,header,.navigation,.sec{max-width:860px;margin-inline:auto;padding-inline:20px}
+.brand-row{display:flex;align-items:center;justify-content:space-between;padding-top:23px}
+.brand{font:700 31px/1 Caveat,cursive;letter-spacing:1px;color:var(--terra)}
+.brand small{display:block;margin-top:4px;font:600 10px/1.4 "DM Sans",sans-serif;color:var(--ink-l);letter-spacing:2px;text-transform:uppercase}
+header{text-align:center;padding-top:7px;padding-bottom:17px}
+.hero{font-size:45px;line-height:1.1;display:block}
+.sub,.row,.tabs,.navigation{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.sub,.navigation{justify-content:center}
+.tag{border:2px solid var(--gold-l);background:#fff;border-radius:20px;padding:2px 12px;font-size:.78rem}
+.tag:nth-child(2){border-color:var(--rose-l)}.tag:nth-child(3){border-color:var(--sage-l)}
+.navigation{gap:10px}
+.ndot{display:grid;place-items:center;width:42px;height:42px;min-height:42px;padding:0;font-size:23px}
+.ndot[aria-current="step"]{background:var(--gold-l);border-color:var(--gold)}
+.where{font-size:.83rem;color:var(--ink-l);text-align:center;margin:8px 15px 16px}
+.sec{padding-bottom:52px}
+.eyebrow{font:700 17px/1.1 Caveat,cursive;letter-spacing:1.25px;color:var(--ink-l)}
+.sec-sub,.small{color:var(--ink-l)}.small{font-size:.87rem}
+.card{background:#fff;border:2px solid var(--grid);border-radius:18px;padding:clamp(14px,3vw,23px);margin:12px 0;box-shadow:var(--shadow)}
+.gold{border-color:var(--gold-l);background:var(--gold-bg)}.sage{border-color:var(--sage-l);background:var(--sage-bg)}.rose{border-color:var(--rose-l);background:var(--rose-bg)}.terra{border-color:var(--terra-l);background:var(--terra-bg)}.plum{border-color:var(--plum-l);background:var(--plum-bg)}
+.two,.word-grid,.media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.word-grid>.card,.media-grid>.card{margin:0}
+.word-grid h3,.word{font:italic 700 clamp(1.13rem,3.3vw,1.45rem)/1.24 Fraunces,Georgia,serif;color:var(--terra)}
+.word-grid .example{border-left:3px solid var(--gold-l);padding-left:9px;font-size:.91rem;margin-top:7px}
+.tabs{margin:11px 0 13px}
+.tabs button{border-color:var(--sage-l)}
+.tabs button[aria-pressed="true"]{background:#3f694d;border-color:#3f694d;color:white}
+.primary,.primary:visited{background:var(--terra);border-color:var(--terra);color:#fff}
+.primary:hover:not(:disabled){background:var(--navy);border-color:var(--navy);color:#fff}
+.next{justify-content:space-between;margin-top:19px}
+details>summary{margin-bottom:8px}
+details:not([open])>summary{margin-bottom:0}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.photos figure{margin:0;background:var(--white);border:1px solid var(--sage-l);border-radius:10px;padding:6px}
+.photos img{width:100%;height:95px;object-fit:contain;display:block}
+.photos figcaption{font-size:.83rem;padding:3px 3px 0}
+.flash{min-height:210px;display:grid;align-content:center;text-align:center;gap:10px}
+.flash .word{font-size:clamp(1.5rem,5vw,2.26rem)}
+.flash p{margin:0}
+.flash-controls{justify-content:space-between;margin-top:8px}
+.flash-actions{justify-content:center;margin-top:8px}
+.speak{border-left:5px solid var(--terra);border-radius:12px;padding:11px 15px;background:var(--terra-bg);font:600 23px/1.34 Caveat,cursive;margin:12px 0}
+.speak strong{font-weight:700}
+.group{margin-top:21px}
+.media-grid{margin:12px 0}
+.media{padding:0;overflow:hidden}
+.media figcaption{padding:10px 13px}
+.media figcaption h3{margin-bottom:4px}
+video{display:block;width:100%;background:#241c28;object-fit:contain;max-height:430px}
+.wide{aspect-ratio:16/9;max-height:none}
+.short{aspect-ratio:9/16}
+.options{display:grid;gap:6px}
+.options button{font:600 .92rem/1.35 "DM Sans",sans-serif;border-radius:10px;text-align:left}
+button[aria-pressed="true"]{border-color:var(--sage)}
+.feedback{background:#e8f6ec;border-left:4px solid var(--sage);border-radius:7px;padding:7px 10px;margin-top:9px;font-size:.89rem}
+.feedback.wrong{background:var(--rose-bg);border-color:var(--rose)}
+.sound-choices button.correct{background:#e8f6ec;border-color:var(--sage)}
+.sound-choices button.wrong{background:var(--rose-bg);border-color:var(--rose)}
+audio{display:block;width:min(100%,360px);height:42px;margin:7px 0 10px}
+.cue{position:relative;padding-top:23px}
+.pin{position:absolute;top:-18px;left:19px;font-size:24px;transform:rotate(-11deg)}
+.cue-meta{font-size:.82rem;font-weight:650;color:var(--ink-l)}
+.cue-prompt{font:600 clamp(24px,4.4vw,32px)/1.24 Caveat,cursive;margin:8px 0 13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.chips span{background:#fff;border:1px solid var(--plum-l);border-radius:16px;padding:3px 8px;font-size:.81rem}
+.timer-row{padding:10px 0 4px}
+.clock{font:700 26px Caveat,cursive;min-width:49px;font-variant-numeric:tabular-nums}
+.verdict{padding-top:11px;margin-top:8px;border-top:1px solid var(--grid)}
+@media(max-width:580px){.brand-row,header,.navigation,.sec{padding-inline:14px}.two,.word-grid{grid-template-columns:1fr}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.tag{font-size:.73rem;padding-inline:8px}.short{max-height:295px}}
+@media(max-width:380px){.media-grid{grid-template-columns:1fr}.short{max-height:365px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="prog" id="progress" role="progressbar" aria-label="Lesson section" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><div class="prog-fill" id="progress-fill"></div></div>
+<div class="brand-row"><div class="brand" aria-label="English Corner Yerevan">ECY<small>English, in your words</small></div></div>
+<header>
+  <span class="hero" aria-hidden="true">🛍️</span>
+  <h1>Too Good To Go <span>&amp; The Intern</span></h1>
+  <div class="sub"><span class="tag">🇬🇧 British English practice</span><span class="tag">B2</span><span class="tag">🗣️ Listening &amp; speaking</span></div>
+</header>
+<nav class="navigation" aria-label="Lesson sections">
+  <button class="ndot" data-go="vocab" aria-label="1. Vocabulary" title="Vocabulary" aria-current="step">1</button>
+  <button class="ndot" data-go="shorts" aria-label="2. Watch the Shorts" title="Watch the Shorts">2</button>
+  <button class="ndot" data-go="intern" aria-label="3. The Intern and worksheet" title="The Intern and worksheet">3</button>
+  <button class="ndot" data-go="schwa" aria-label="4. Schwa practice" title="Schwa practice">4</button>
+  <button class="ndot" data-go="speak" aria-label="5. Speaking cards" title="Speaking cards">5</button>
+</nav>
+<p class="where" id="where">Section 1 of 5 · Vocabulary</p>
+<main>
+<section class="sec" id="vocab" aria-labelledby="vocab-title">
+  <h2 class="section-colour" id="vocab-title" tabindex="-1">Learn the words first</h2>
+  <p class="sec-sub">Read each meaning and example, then say the example aloud. Start with the shopping words. Choose the other sets before you watch.</p>
+  <div id="vocab-tabs" class="tabs" aria-label="Vocabulary topics">
+    <button data-vocab="food" aria-pressed="true">🛍️ Food and bargains</button>
+    <button data-vocab="notes" aria-pressed="false">💷 Class notes</button>
+    <button data-vocab="intern" aria-pressed="false">🎬 The Intern</button>
+  </div>
+  <div id="word-count" class="small" aria-live="polite"></div>
+  <div id="learn-words" class="word-grid"></div>
+  <details class="card gold"><summary>See the rest of this word set</summary><div class="word-grid" id="more-words"></div></details>
+  <details class="card sage"><summary>Picture vocabulary from class</summary>
+    <div class="photos">
+      <figure><img src="media/note-label.png" alt="A yellow reduced-price sticker"><figcaption>Reduced to clear</figcaption></figure>
+      <figure><img src="media/note-aisle.png" alt="Shelves along a passage in a supermarket"><figcaption>An aisle. The s is silent.</figcaption></figure>
+      <figure><img src="media/note-coleslaw.png" alt="A bowl of shredded cabbage and carrot salad"><figcaption>Coleslaw</figcaption></figure>
+      <figure><img src="media/note-chicken.png" alt="A chicken cooking on a turning spit"><figcaption>Rotisserie chicken</figcaption></figure>
+    </div>
+  </details>
+  <h3>Check your recall</h3>
+  <p class="sec-sub">Say what the word means. Turn over the card and check yourself.</p>
+  <div class="card rose flash" id="flash"></div>
+  <div class="row next"><button data-go="speak">Go to speaking cards</button><button class="primary" data-go="shorts">Next → The Shorts</button></div>
+</section>
+<section class="sec" id="shorts" aria-labelledby="shorts-title" hidden>
+  <h2 class="section-colour" id="shorts-title" tabindex="-1">Deal or disappointment?</h2>
+  <div class="speak">🗣️ Before you watch, explain what a surprise bag is. What would make you call one <em>a steal</em>?</div>
+  <div class="media-grid">
+    <figure class="card media gold"><video controls playsinline preload="none" class="short" poster="media/whole-foods.jpg" src="media/whole-foods.mp4" aria-label="Whole Foods Short"></video><figcaption><h3>1 · Whole Foods</h3><p>Notice what the bags contain, what they cost and what the food is worth.</p></figcaption></figure>
+    <figure class="card media sage"><video controls playsinline preload="none" class="short" poster="media/restaurant-bags.jpg" src="media/restaurant-bags.mp4" aria-label="Restaurant and café Short"></video><figcaption><h3>2 · Cafés and restaurants</h3><p>Listen for the price of the pizza and how the creator describes the deal.</p></figcaption></figure>
+  </div>
+  <div class="speak">🗣️ After you watch, compare the bags aloud. Which one would you pick up, and what would you do with any leftovers?</div>
+  <details class="card gold"><summary>Check what you noticed</summary><div id="short-check"></div></details>
+  <div class="row next"><button data-go="vocab">← Vocabulary</button><button class="primary" data-go="intern">Next → The Intern</button></div>
+</section>
+<section class="sec" id="intern" aria-labelledby="intern-title" hidden>
+  <h2 class="section-colour" id="intern-title" tabindex="-1">Ben Joins Facebook</h2>
+  <p class="sec-sub">Watch the scene again. Listen for what Ben used to do, how he feels about the building and who helps him use Facebook.</p>
+  <figure class="card media plum"><video controls playsinline preload="none" class="wide" poster="media/intern.jpg" src="media/intern.mp4" aria-label="The Intern: Ben Joins Facebook clip"></video><figcaption>Listen for <em>back then</em>, <em>be in charge of</em> and <em>figure it out</em>.</figcaption></figure>
+  <div class="group">
+    <h3>Let’s use the worksheet</h3>
+    <p class="sec-sub">Say your answer first, then select an option to check it. For the speaking tasks, answer aloud and reveal a model when you’re ready.</p>
+    <details class="card gold" open><summary>1. Comprehension</summary><p class="small">Decide if each statement is true or false.</p><div id="worksheet-comprehension"></div></details>
+    <details class="card rose"><summary>2. Language from the clip</summary><p class="small">Say the phrase you remember, then choose the matching option.</p><div id="worksheet-language"></div></details>
+    <details class="card sage"><summary>3. Discussion</summary><p class="small">Choose two cards. Speak for 30–60 seconds each, then compare your answer with a model.</p><div id="worksheet-discussion"></div></details>
+    <details class="card plum"><summary>4. Prepositions</summary><p class="small">Say the whole sentence with your choice, then check it.</p><div id="worksheet-grammar"></div></details>
+    <details class="card gold"><summary>5. Build a sentence aloud</summary><p class="small">Keep the cue order. Add words or change their form as needed. Tell the story mainly in the present tense.</p><div id="worksheet-sentences"></div></details>
+  </div>
+  <div class="row next"><button data-go="shorts">← The Shorts</button><button class="primary" data-go="schwa">Next → Schwa</button></div>
+</section>
+<section class="sec" id="schwa" aria-labelledby="schwa-title" hidden>
+  <h2 class="section-colour" id="schwa-title" tabindex="-1">Small sound, big difference</h2>
+  <div class="card plum"><h3>Schwa /ə/</h3><p>Keep the vowel short and relaxed in an unstressed syllable. In <strong>about</strong>, say the first vowel lightly and give <strong>BOUT</strong> the stronger beat. In <strong>seat</strong>, listen for the clear /iː/ sound.</p></div>
+  <details class="card gold" open><summary>1. Listen and spot the weak syllable</summary><p class="small">Select every syllable with schwa. Choose <em>No schwa</em> if you hear none.</p><div id="schwa-words"></div></details>
+  <details class="card sage"><summary>2. Keep a, of, at and for light</summary><p class="small">In these examples, focus on the small words <strong>a, of, at</strong> and <strong>for</strong>. Select them when you hear a schwa.</p><div id="schwa-phrases"></div></details>
+  <details class="card rose"><summary>3. Listen and say it with the speaker</summary><p class="small">Listen once. Play it again and speak just behind the voice. Then try it on your own.</p><div id="schwa-shadow"></div></details>
+  <div class="row next"><button data-go="intern">← The Intern</button><button class="primary" data-go="speak">Next → Speaking cards</button></div>
+</section>
+<section class="sec" id="speak" aria-labelledby="speak-title" hidden>
+  <h2 class="section-colour" id="speak-title" tabindex="-1">Let’s speak!</h2>
+  <p class="sec-sub">Choose a deck, answer out loud and aim to use two of the suggested expressions. Reveal a model after you speak if you want another way to say it.</p>
+  <div id="cue-tabs" class="tabs" aria-label="Speaking decks">
+    <button data-deck="food" aria-pressed="true">🛍️ Food and bargains</button>
+    <button data-deck="notes" aria-pressed="false">💷 Class notes</button>
+    <button data-deck="intern" aria-pressed="false">🎬 The Intern</button>
+    <button data-deck="mixed" aria-pressed="false">🔀 Mix it up</button>
+  </div>
+  <div id="cue" class="card cue plum"></div>
+  <div class="row timer-row"><span id="clock" class="clock">0:45</span><button id="timer">Start 45 s</button><button id="reset-timer">Reset timer</button></div>
+  <div class="row next"><button data-go="vocab">← Review words</button><button class="primary" id="random-cue">Pick another card ↻</button></div>
+</section>
+</main>
+<script>
+'use strict';
+const words=[["food", "surprise bag", "A bag of unsold food whose contents you usually discover after buying it.", "I reserved a surprise bag from a bakery."], ["food", "surplus food", "Food that a business has more of than it can sell or use.", "The café sells its surplus food at the end of the day."], ["food", "food waste", "Food that is thrown away instead of eaten.", "Planning meals carefully can cut food waste."], ["food", "leftovers", "Food that remains after a meal or after other portions are used.", "We took the leftovers home and ate them for lunch."], ["food", "reduced", "Lower in price than before.", "The reduced sandwiches were in a separate section."], ["food", "at a discount", "For less than the usual price.", "I picked up a loaf at a discount."], ["food", "worth", "Having a particular value.", "The food in the bag was advertised as worth $21."], ["food", "a steal", "An unusually good bargain.", "Five pounds for all that food is a steal."], ["food", "pick up", "Go somewhere to collect something.", "I’ll pick up the bag after work."], ["food", "coleslaw", "A cold salad made with shredded cabbage, often with carrots and a dressing.", "We had a spoonful of coleslaw with the chicken."], ["food", "rotisserie chicken", "A chicken cooked on a spit that slowly turns.", "She bought a rotisserie chicken for dinner."], ["food", "aisle", "A passage between shelves or rows of seats. The s is silent.", "The snacks are in the next aisle."], ["food", "pros and cons", "The advantages and disadvantages of a choice.", "Let’s weigh up the pros and cons of buying reduced food."], ["notes", "quid", "Informal British English for a pound. Say two quid, with no plural s.", "The bag cost seven quid."], ["notes", "a fiver", "Informal British English for five pounds, often a £5 note.", "I only had a fiver on me."], ["notes", "a tenner", "Informal British English for ten pounds, often a £10 note.", "Dinner came to about a tenner."], ["notes", "a grand / 1K", "Informal ways to refer to a thousand. £1K is one thousand pounds.", "Their weekly food budget is nowhere near a grand."], ["notes", "p / pence", "The smaller unit of a pound. 50p is fifty pence, often said fifty pee.", "The usual price is £1.50, but today it’s only 50p."], ["notes", "an aisle seat", "A seat next to the passage between rows.", "I prefer an aisle seat on long flights."], ["notes", "carsick", "Feeling ill from the movement of a car.", "I get carsick if I read in the back seat."], ["notes", "seasick", "Feeling ill from the movement of a boat or ship.", "The crossing was rough, and I felt seasick."], ["notes", "motion sickness", "Feeling ill because of movement, such as in a car or on a boat.", "Reading in a moving car can bring on motion sickness."], ["notes", "attention span", "How long you can stay focused on something.", "I can usually watch a short video without losing focus, but a long one tests my attention span."], ["notes", "difficulty sustaining attention", "Finding it hard to keep your attention on the same thing. The note calls this an attention span deficit.", "I notice I switch tasks a lot when I’m tired and have difficulty sustaining attention."], ["notes", "task-switching", "Moving back and forth between different tasks.", "Constant task-switching makes it harder for me to finish an exercise."], ["notes", "zone out", "Stop paying attention for a while.", "I zoned out and missed the last sentence."], ["notes", "stick with something", "Keep doing something, even when it takes effort.", "I tried to stick with one task until it was finished."], ["notes", "ADHD", "Short for attention-deficit/hyperactivity disorder.", "The class note included ADHD as an abbreviation to recognise."], ["intern", "force of habit", "Doing something automatically because you are used to it.", "I reached for my phone by force of habit."], ["intern", "swipe", "Informal here. Take something without asking.", "Someone swiped my pen from the desk."], ["intern", "the tech fridge", "The fridge used by the tech team in the office.", "The tech fridge is near the computers."], ["intern", "site", "Short for website in this context.", "The site sells clothes online."], ["intern", "legit", "Informal for legitimate. Here, it means genuine or worthy of being taken seriously.", "She wants people to see the company as a legit business."], ["intern", "I couldn’t agree more", "A strong way to say that you completely agree.", "“The app should show the collection window clearly.” “I couldn’t agree more.”"], ["intern", "be in charge of", "Be responsible for something or the person who manages it.", "Ben was in charge of printing."], ["intern", "run / ran", "Manage a business, department, or activity. Ran is the past form.", "Ben ran sales and advertising before he managed printing."], ["intern", "back then", "At the time in the past that you are talking about.", "Back then, the building was a factory."], ["intern", "weird", "Informal for strange, unfamiliar, or uncomfortable.", "It felt a little weird to return to my old office."], ["intern", "remodel", "Change the layout or appearance of a building or room.", "They remodelled the kitchen last year."], ["intern", "feel like home", "Feel familiar and comfortable, as home does.", "After a few weeks, the new office started to feel like home."], ["intern", "figure something out", "Understand something or work out how to use it.", "I had to figure out how to reserve a bag on the app."], ["intern", "better late than never", "Doing something late is still better than never doing it.", "“I finally signed up.” “Better late than never.”"], ["intern", "a diversion", "Something that gives you a break by taking your attention off what you were doing.", "A short walk can be a welcome diversion."], ["intern", "relationship status", "The description you give of whether you are single, married, or in another relationship.", "The profile has an optional field for relationship status."], ["intern", "a widower", "A man whose spouse has died and who has not remarried.", "Ben tells Jules that he is a widower."], ["intern", "friend someone", "Add someone as a friend on a social networking site.", "Jules offers to let Ben friend her on Facebook."], ["intern", "sign up for / set up", "Sign up for a service means register for it. Set up an account means create or get it ready to use.", "Sign up for the app, then set up your profile."], ["food", "a bargain", "Something that is good value because the price is low.", "The pizza was a bargain at $5.43."], ["food", "reduced to clear", "Marked down so the shop can sell the remaining stock quickly.", "The shop put a reduced-to-clear sticker on the pasta."], ["food", "original price", "What an item cost before any discount.", "Compare the original price with what you actually paid."], ["food", "value for money", "Good quality or quantity for the amount you pay.", "The bag was good value for money because it fed two people."], ["food", "half-price", "At half the usual price.", "At £2 instead of £4, the meal was half-price."], ["food", "a collection window", "The period of time when you can pick something up.", "The collection window is from 6 to 7 p.m."], ["food", "a portion", "The amount of food served to one person.", "One portion was enough for lunch."], ["food", "a takeaway", "A meal prepared for you to eat somewhere else.", "We picked up a takeaway on the way home."], ["food", "prepared food", "Food that has already been made or put together.", "The bag included prepared food and fruit."], ["food", "a slice", "A thin, flat piece cut from food such as pizza or bread.", "I had a slice of pizza for lunch."], ["notes", "a snack aisle", "The passage in a shop where the snack shelves are.", "You’ll find the popcorn in the snack aisle."], ["intern", "set up an account", "Create an account and get it ready to use.", "Jules helps Ben set up his Facebook account."], ["intern", "a vice-president", "A senior manager just below a president in an organisation.", "Ben was a vice-president at the phonebook company."]];
+const cues=[["food", "The £5 bag", "A café offers a surprise bag for a fiver. Explain what would make it worth buying.", "a fiver • worth • a steal", "I’d pay a fiver if there were enough food for two meals. In that case, it would be a steal.", "cue-1"], ["food", "What was in it?", "Retell the Whole Foods Short. Name two foods you saw and compare a price with the advertised value.", "surprise bag • rotisserie chicken • worth", "She opens four bags. One costs $6.99 and is described as being worth $21.", "cue-2"], ["food", "A café or a supermarket?", "Choose one of the two Shorts as your model. Explain where you would pick up your own bag and why.", "pick up • takeaway • value for money", "I’d pick up a café bag if I wanted an easy dinner. The supermarket might offer better value for more than one meal.", "cue-3"], ["food", "The reduced aisle", "You spot sandwiches marked 50p. Explain why you would buy them or leave them.", "aisle • reduced to clear • pence", "I’d buy a 50p sandwich if I needed lunch. A reduced label alone wouldn’t make me buy it.", "cue-4"], ["food", "Rescue dinner", "You get chicken, coleslaw and fruit. Describe what you’d serve now and what you’d do with the leftovers.", "coleslaw • rotisserie chicken • leftovers", "I’d serve the chicken with coleslaw and share the fruit. If there were leftovers, I’d plan a second meal around them.", "cue-5"], ["food", "Is this really a bargain?", "Give one good reason and one bad reason for buying reduced food. End with your own rule.", "pros and cons • surplus food • a bargain", "One pro is that it can help reduce waste. One con is that you can end up taking home food you didn’t need.", "cue-6"], ["notes", "Say the price naturally", "Say £5, £10, 50p and £1,000 in informal British English. Then use two of them in a short shopping story.", "a fiver • a tenner • fifty p • a grand", "I only had a tenner. The bag cost a fiver, so I had five quid left.", "cue-7"], ["notes", "At the shop", "A visitor asks where the snacks are. Give directions using aisle and tell them what a yellow sticker usually means.", "aisle • reduced • snack", "Try the next aisle. If you see a reduced sticker, the price has been marked down.", "cue-8"], ["notes", "On the way there", "Explain to a friend why you prefer to sit in a particular place when travelling.", "an aisle seat • carsick • motion sickness", "I usually choose an aisle seat so I can get up easily. On a long car journey, I avoid reading because I get carsick.", "cue-9"], ["notes", "Car or boat?", "Describe two situations, one in a car and one on a boat. Use a different word for feeling unwell each time.", "carsick • seasick • motion sickness", "I get carsick on winding roads, but I was only seasick once, on a rough ferry crossing.", "cue-10"], ["notes", "When you lose the thread", "Describe a moment when you stopped paying attention. Explain how you got back to the task.", "attention span • zone out • stick with", "I zoned out during a long clip. I replayed the last part and stuck with it until I understood it.", "cue-11"], ["notes", "One task at a time", "Give a friend two practical ideas for staying focused while learning vocabulary.", "task-switching • attention span • stick with", "I’d close the other tabs and work on one small set of words. That cuts down on task-switching.", "cue-12"], ["intern", "Ben’s old job", "Explain what Ben used to do and how the old building makes him feel.", "ran • in charge of • back then", "Back then, Ben worked for a phonebook company. He ran sales and advertising and later was in charge of printing.", "cue-13"], ["intern", "Back in the building", "Imagine you returned to a place that had changed a lot. Compare it with how Ben feels in the clip.", "remodel • feel like home • weird", "It might feel weird at first if the place had been remodelled. Familiar details could still make it feel like home.", "cue-14"], ["intern", "Help Ben get started", "Play Jules. Explain how to set up an account. Then switch roles and ask a question as Ben.", "set up • figure out • friend someone", "First, set up your profile. If you can’t figure out who to add, you can friend me.", "cue-15"], ["intern", "A new app, a new habit", "Describe an app you started using later than your friends. What did you have to learn?", "sign up for • force of habit • better late than never", "I kept using my old app by force of habit. When I finally signed up for the new one, I thought, better late than never.", "cue-16"], ["intern", "A quick break", "You’ve been working for hours and need a diversion. Invite someone to take a break with you.", "a diversion • a slice • be okay with", "Fancy a slice of pizza? I need a diversion, then I’ll go back to work. Are you okay with that?", "cue-17"], ["intern", "Different ways to agree", "Give an opinion about learning a new app. Respond as another person, once using strong agreement and once adding a reservation.", "I couldn’t agree more • figure out • legit", "I couldn’t agree more. It’s easier when someone shows you the first step, although I like to figure out the rest myself.", "cue-18"], ["mixed", "Translate the idea", "Explain the difference between an offer that is a steal and someone swiping something. Make up an example of each.", "a steal • swipe • worth", "A steal is a great deal. Swiping a drink from a fridge means taking it without asking.", "cue-19"], ["mixed", "Teach Ben Too Good To Go", "Explain the app in three spoken steps. Then tell Ben what you’d check before reserving a bag.", "sign up for • pick up • surplus food", "First sign up. Choose a bag of surplus food, then check the collection time before you reserve it.", "cue-20"], ["mixed", "The cautious friend", "Your friend wants to reserve four bags. Agree with one good point, then explain your concern.", "I couldn’t agree more • leftovers • food waste", "I couldn’t agree more that it’s good value. But if we buy more than we can eat, we might create more waste.", "cue-21"], ["mixed", "Thirty-second recommendation", "Recommend one bag from the videos. Say who it suits and why, then end with one practical tip.", "worth • value for money • collection window", "I’d recommend the pizza bag for someone who already wants dinner. Check the collection window first.", "cue-22"], ["mixed", "Use the small words", "Say four sentences about a shopping trip. Use a slice, a couple of, for a fiver and at a discount naturally.", "a slice • a couple of • for a fiver • at a discount", "I bought a couple of snacks for a fiver. I got a slice of pizza at a discount too.", "cue-23"], ["mixed", "Persuade me either way", "Make the case for trying a mystery bag. Then make the opposite case. Which sounds more convincing to you?", "pros and cons • portion • a bargain", "It can be a bargain if the portions are useful. If I need a predictable meal, I’d buy my food another way.", "cue-24"]];
+const questions=[["w1", "What does the first creator open?", ["A single takeaway box", "Four Whole Foods bags", "Two bakery bags"], 1, "The opening caption identifies four Too Good To Go bags from Whole Foods."], ["w2", "What does the $6.99 / $21 comparison show?", ["The cost of two different chicken dishes", "The price of a bag before and after a refund", "The price paid for one bag and its advertised value"], 2, "The first figure is the price shown for one bag. The second is what it is described as being worth."], ["w3", "Which items can you see in the first Short?", ["Chicken and cups of cut fruit", "Two pizzas and coffee", "Only bakery bread"], 0, "The creator shows chicken and more than one cup of cut fruit."], ["w4", "What total value appears near the end of the first Short?", ["$37.00", "$137.35", "$21.00"], 1, "Look for the total value caption across the display of food towards the end."], ["w5", "How much does the pizza cost in the second Short?", ["$6.52", "$12.79", "$5.43"], 2, "The $5.43 caption appears when the creator is holding the pizza box."], ["w6", "What does the second creator mean by “a steal”?", ["An unusually good bargain", "Something he took without paying", "An item that cost more than usual"], 0, "Here, a steal comments on the value of a purchase."], ["w7", "Why do the two Shorts make a useful comparison?", ["Both show the same meal from the same shop.", "One shows grocery bags, and the other shows restaurant or café food.", "They both reveal exactly the same food in advance."], 1, "Compare the Whole Foods opening with the café and pizza stops."]];
+const schwa={"words": [["about", "about", ["a", "bout"], [0], "/əˈbaʊt/", "The first a is weak. Stress BOUT."], ["ago", "ago", ["a", "go"], [0], "/əˈɡəʊ/", "The first a is weak. Stress GO."], ["another", "another", ["a", "no", "ther"], [0, 2], "/əˈnʌðə/", "In this British model, the first and last syllables contain schwa. Stress NO, pronounced /nʌ/."], ["attention", "attention", ["a", "tten", "tion"], [0, 2], "/əˈtenʃən/", "Both the first and last syllables contain schwa. Stress TEN."], ["motion", "motion", ["mo", "tion"], [1], "/ˈməʊʃən/", "The final -tion contains schwa. Stress MO, which has the diphthong /əʊ/."], ["tenner", "tenner", ["ten", "ner"], [1], "/ˈtenə/", "Stress TEN. In this British model, final -er is /ə/."], ["diversion", "diversion", ["di", "ver", "sion"], [2], null, "Listen for schwa in the unstressed -sion ending. The first syllable can vary across speakers."], ["seat", "seat", ["seat"], [], "/siːt/", "No schwa. The vowel in this one-syllable word is the longer /iː/."]], "phrases": [["a-slice", "Would you like a slice?", ["Would", "you", "like", "a", "slice?"], [3], "Use weak /ə/ for the article a. Give SLICE the beat."], ["couple", "A couple of minutes.", ["A", "couple", "of", "minutes."], [0, 2], "A is /ə/ and of is often /əv/. Keep COUPLE and MINUTES clear."], ["work", "What do you do for work?", ["What", "do", "you", "do", "for", "work?"], [4], "In this British model, unstressed for can be /fə/ before work."], ["home", "It feels like home.", ["It", "feels", "like", "home."], [], "There is no schwa in these four words in this model. Keep the vowel /əʊ/ in HOME distinct from /ə/."], ["agree", "I couldn't agree more.", ["I", "couldn't", "agree", "more."], null, "Listen to the weak first syllable of agree, /əˈɡriː/. Stress GREE and give MORE the strongest beat."], ["discount", "I got it at a discount.", ["I", "got", "it", "at", "a", "discount."], [3, 4], "In a natural reading, at a can be /ət ə/. Keep both syllables light before DISCOUNT."]], "shadow": [["shadow-1", "I bought a bag at a discount.", "Keep a and at a light. Put clear beats on BOUGHT, BAG and DISCOUNT."], ["shadow-2", "I got a couple of slices for a fiver.", "Keep a, of and for a light. Give COUPLE, SLICES and FIVER clear beats."], ["shadow-3", "I joined about a week ago.", "Listen for the weak first syllables in about and ago. Keep a short before WEEK."], ["shadow-4", "I’ll pick it up in about a minute.", "Link up in about, then keep a short before MINUTE."]]};
+const worksheet={"comprehension": [["c1", "Jules prefers to eat alone.", ["True", "False"], 1, "Jules tells Ben she hates eating alone."], ["c2", "Ben used to be a vice-president at a phonebook company.", ["True", "False"], 0, "Ben was a vice-president at Dex One."], ["c3", "Ben worked in this building before joining Jules’s company.", ["True", "False"], 0, "The building once housed the phonebook factory where Ben worked."], ["c4", "Ben worked in the building for more than forty years.", ["True", "False"], 1, "Ben says it was almost forty years."], ["c5", "Being back in the building feels very uncomfortable for Ben.", ["True", "False"], 1, "Ben says it feels like home, even after the building was remodelled."], ["c6", "Jules persuades Ben to join Facebook.", ["True", "False"], 1, "Ben has already joined when Jules offers to help him."], ["c7", "Jules learns in this conversation that Ben’s wife has died.", ["True", "False"], 0, "She reacts with sympathy when he tells her he is a widower."], ["c8", "Jules does not want Ben to add her on Facebook.", ["True", "False"], 1, "Jules offers to be his first Facebook friend."], ["c9", "Jules wants the conversation to be about work.", ["True", "False"], 1, "Jules appreciates having an adult conversation about something other than work."]], "language": [["l1", "Ben means he does it automatically because he’s used to it. Which expression does he use?", ["Better late than never", "Force of habit", "I couldn’t agree more"], 1, "Force of habit describes something you do without thinking because you have done it so often."], ["l2", "Jules means she took the drinks from the tech fridge without asking. Which verb does she use?", ["Swiped", "Ran", "Remodelled"], 0, "Swiped is informal here and means took without asking."], ["l3", "Ben wants to say that he completely agrees. Which expression does he use?", ["Back then", "Better late than never", "I couldn’t agree more"], 2, "I couldn’t agree more is a strong way to agree."], ["l4", "Ben means he managed sales and advertising. What’s the verb in the clip?", ["Figured out", "Ran", "Swiped"], 1, "Ran is the past form of run. Here it means managed."], ["l5", "Ben is talking about how things were at that earlier time. Which phrase fits?", ["By then", "Once again", "Back then"], 2, "Back then means at the time in the past that you are talking about."]], "grammar": [["p1", "You had a meeting ___ another possible CEO.", ["with", "at", "for"], 0, "The expression is have a meeting with someone."], ["p2", "What did you do ___ work before you retired?", ["of", "on", "for"], 2, "What do you do for work? asks about your job."], ["p3", "I was ___ charge ___ printing.", ["at + with", "in + of", "on + for"], 1, "The expression is be in charge of something."], ["p4", "Before that, I ran ___ sales and advertising.", ["with", "for", "No preposition"], 2, "Here, ran means managed and takes the object directly: ran sales and advertising."], ["p5", "___ twenty-seven years, I sat right by that window.", ["For", "In", "At"], 0, "Use for to give the length of time."], ["p6", "Well, it feels ___ home.", ["in", "like", "with"], 1, "It feels like home means it feels as familiar and comfortable as home."], ["p7", "So you’re ___ Facebook, huh?", ["in", "at", "on"], 2, "Use on for being on a social media platform."], ["p8", "I’ll be friends ___ the other interns. They’ll show me ___ the morning.", ["with + in", "to + at", "by + on"], 0, "The patterns are be friends with someone and in the morning."], ["p9", "I have another hour ___ work. Are you okay ___ that?", ["with + for", "of + with", "at + about"], 1, "The patterns are an hour of work and be okay with something."], ["p10", "It was nice to have an adult conversation ___ someone.", ["at", "on", "with"], 2, "Have a conversation with someone."]], "discussion": [["Respect at work", "Ben has more experience and is older than Jules, yet he is especially respectful towards her. Does that surprise you? How might it be seen where you live?", "His attitude makes sense to me because Jules is his manager. I’d expect him to respect her role regardless of their ages."], ["Formal or informal?", "Ben seems comfortable with a formal boss–employee relationship. Jules prefers a more relaxed office. Which would you choose, and why?", "I’d prefer an informal office because people might feel more comfortable asking questions. I’d still want clear expectations."], ["One-to-one", "Would it feel awkward to meet your boss or a teacher one-to-one outside work or class? What would make it comfortable?", "It might feel awkward at first. I’d feel more comfortable in a café if we both knew why we were meeting."], ["Facebook today", "Who uses Facebook in your experience, and what do they use it for? Do you use it in the same way?", "People I know use it for local groups and events. I usually keep in touch with friends on a different platform."], ["A different platform", "If you were Jules, what app or platform would you suggest Ben sign up for instead, and why?", "I’d suggest a messaging app if he mainly wanted to stay in touch. It would give him one clear thing to learn first."], ["Figuring it out", "Talk about an app you found difficult to learn. What helped you figure it out?", "At first I couldn’t figure out where the settings were. A friend showed me what to do, and I practised once on my own."], ["Relationship status", "Would someone being widowed or divorced matter if you were considering dating them? Give a reason, or answer hypothetically.", "I’d focus on what the two people wanted from the relationship and whether they were ready for it."]], "sentences": [["Sharing pizza", "Jules / invite / Ben / share / pizza / after / swipe / drinks / tech fridge", "Jules invites Ben to share her pizza after swiping some drinks from the tech fridge."], ["Ben’s old workplace", "after / ask / Ben / previous job / Jules / realise / Ben / used / work / building", "After asking Ben about his previous job, Jules realises he used to work in the building."], ["Setting up an account", "Jules / help / Ben / set / Facebook account", "Jules helps Ben set up his Facebook account."], ["First friend", "Jules / become / Ben / first friend / Facebook", "Jules becomes Ben’s first friend on Facebook."], ["A welcome conversation", "Jules / grateful / Ben / give / her / chance / have / adult conversation", "Jules is grateful that Ben has given her a chance to have an adult conversation."], ["Getting home", "a little later / Ben / drive / Jules / home", "A little later, Ben drives Jules home."]]};
+const sections={vocab:'Vocabulary',shorts:'The Shorts',intern:'The Intern and worksheet',schwa:'Schwa practice',speak:'Speaking cards'};
+const $=id=>document.getElementById(id);
+const key='ecy-too-good-to-go-oral-v2';
+let store={scores:{},cueDone:{}};
+try { const old=JSON.parse(localStorage.getItem(key)||'null'); if(old?.scores&&old?.cueDone) store=old; } catch {}
+function save(){try{localStorage.setItem(key,JSON.stringify(store));}catch{}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function go(id){
+  const index=Object.keys(sections).indexOf(id);
+  if(index<0)return;
+  for(const name of Object.keys(sections)){
+    $(name).hidden=name!==id;
+    if(name!==id)$(name).querySelectorAll('video,audio').forEach(player=>player.pause());
+  }
+  for(const dot of document.querySelectorAll('nav [data-go]')){
+    if(dot.dataset.go===id)dot.setAttribute('aria-current','step');
+    else dot.removeAttribute('aria-current');
+  }
+  $('progress').setAttribute('aria-valuenow',String(index+1));
+  $('progress-fill').style.width=((index+1)*20)+'%';
+  $('where').textContent='Section '+(index+1)+' of 5 · '+sections[id];
+  $(id+'-title').focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'instant'});
+  if(id!=='speak') resetTimer();
+}
+let set='food',wordIndex=0,revealed=false;
+function wordSet(){
+  let banner=words.filter(row=>row[0]===set);
+  const render=rows=>rows.map(([,word,meaning,example],i)=>'<article class="card '+['gold','sage','rose'][i%3]+'"><h3>'+esc(word)+'</h3><p>'+esc(meaning)+'</p><p class="example">'+esc(example)+'</p></article>').join('');
+  $('word-count').textContent='Start with these '+Math.min(8,banner.length)+' of '+banner.length+' words and phrases.';
+  $('learn-words').innerHTML=render(banner.slice(0,8));
+  $('more-words').innerHTML=render(banner.slice(8));
+  for(const button of document.querySelectorAll('[data-vocab]'))button.setAttribute('aria-pressed',String(button.dataset.vocab===set));
+  renderFlash();
+}
+function renderFlash(){
+  let list=words.filter(row=>row[0]===set);
+  const [,word,meaning,example]=list[wordIndex];
+  $('flash').innerHTML='<p class="small">Card '+(wordIndex+1)+' of '+list.length+'</p><h3 class="word">'+esc(word)+'</h3>'+
+    (revealed?'<p><strong>'+esc(meaning)+'</strong></p><p>'+esc(example)+'</p>':'')+
+    '<div class="row flash-actions"><button data-flash="previous"'+(wordIndex===0?' disabled':'')+'>← Previous</button><button class="primary" data-flash="reveal" aria-expanded="'+revealed+'">'+(revealed?'Hide meaning':'Turn over')+'</button>'+
+    '<button data-flash="next"'+(wordIndex===list.length-1?' disabled':'')+'>Next →</button></div>';
+}
+function feedback(id,ok,text){
+  store.scores[id]={ok,text};save();
+  const node=$('answer-'+id);node.hidden=false;node.classList.toggle('wrong',!ok);node.textContent=text;
+}
+function result(id){
+  const score=store.scores[id];
+  return '<p id="answer-'+id+'" role="status" class="feedback'+(score&&!score.ok?' wrong':'')+'"'+(score?'':' hidden')+'>'+(score?esc(score.text):'')+'</p>';
+}
+const checks=new Map();
+function quiz(rows){
+  return rows.map(([id,prompt,options,index,reason])=>{
+    const correct=options[index];
+    checks.set(id,{index,correct,reason});
+    return '<div class="card"><h4>'+esc(prompt)+'</h4><div class="options">'+options.map((text,i)=>'<button data-check="'+id+'" data-value="'+i+'" aria-pressed="false">'+esc(text)+'</button>').join('')+'</div>'+result(id)+'</div>';
+  }).join('');
+}
+function oralModels(rows){
+  return rows.map(([title,prompt,model])=>'<div class="card"><h4>'+esc(title)+'</h4><p>'+esc(prompt)+'</p><details><summary>Reveal a model answer</summary><p>'+esc(model)+'</p></details></div>').join('');
+}
+const soundChecks=new Map();
+const audio=id=>'<audio controls preload="none" src="media/'+id+'.mp3" aria-label="Pronunciation model"></audio>';
+function soundMarkup(rows,phrase=false){
+  return rows.map(([id,word,parts,correct,value,extra])=>{
+    const tip=extra||value,ipa=extra?value:null;
+    soundChecks.set(id,{correct,tip,ipa});
+    const choices=parts.map((part,i)=>{
+      if(phrase&&!['a','of','at','for'].includes(part.toLowerCase().replace(/[.!?]/g,''))) return '<span>'+esc(part)+'</span>';
+      return '<button data-sound="'+i+'" aria-pressed="false">'+esc(part)+'</button>';
+    }).join(' ');
+    return '<div class="card" data-sound-id="'+id+'"><h4>'+esc(word)+'</h4>'+audio(id)+
+      (correct===null?'<details><summary>Reveal the rhythm</summary><p>'+esc(tip)+'</p></details>':'<div class="row sound-choices">'+choices+
+      '<button data-sound="none" aria-pressed="false">No schwa</button></div><div class="row timer-row"><button class="primary" data-sound-check="'+id+'">Check sounds</button></div>'+result(id))+'</div>';
+  }).join('');
+}
+let cueSet='food',cueIndex=0;
+const cueDeck=()=>cues.filter(row=>row[0]===cueSet);
+function renderCue(){
+  const cards=cueDeck();
+  const [,title,prompt,targets,model,id]=cards[cueIndex];
+  const tried=store.cueDone[id];
+  for(const b of document.querySelectorAll('[data-deck]'))b.setAttribute('aria-pressed',String(b.dataset.deck===cueSet));
+  $('cue').innerHTML='<span class="pin" aria-hidden="true">📌</span><p class="cue-meta">Card '+(cueIndex+1)+' of '+cards.length+' · '+cards.filter(row=>store.cueDone[row[5]]==='said').length+' spoken</p><h3>'+esc(title)+'</h3><p class="cue-prompt">'+esc(prompt)+'</p>'+
+    '<div class="chips" aria-label="Words to use">'+targets.split(' • ').map(word=>'<span>'+esc(word)+'</span>').join('')+'</div><details><summary>Reveal a model answer</summary><p>'+esc(model)+'</p></details>'+
+    '<div class="row verdict"><button data-verdict="said" aria-pressed="'+(tried==='said')+'">I said it</button><button data-verdict="retry" aria-pressed="'+(tried==='retry')+'">Try it again later</button>'+
+    '<button data-cue="prev">← Previous</button><button data-cue="next">Next card →</button></div>';
+}
+let clock=null,end=0,left=45;
+function resetTimer(){
+  clearInterval(clock);clock=null;left=45;$('clock').textContent='0:45';$('timer').textContent='Start 45 s';
+}
+$('timer').addEventListener('click',()=>{
+  if(clock){clearInterval(clock);clock=null;$('timer').textContent='Resume';return;}
+  if(left===0)resetTimer();
+  end=Date.now()+left*1000;$('timer').textContent='Pause';
+  clock=setInterval(()=>{
+    left=Math.max(0,Math.ceil((end-Date.now())/1000));
+    $('clock').textContent='0:'+String(left).padStart(2,'0');
+    if(!left){clearInterval(clock);clock=null;$('timer').textContent='Start 45 s';}
+  },120);
+});
+$('reset-timer').addEventListener('click',resetTimer);
+$('random-cue').addEventListener('click',()=>{
+  const size=cueDeck().length;
+  cueIndex=(cueIndex+1+Math.floor(Math.random()*(size-1)))%size;
+  renderCue();resetTimer();$('cue').scrollIntoView({block:'nearest'});
+});
+
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button');if(!button)return;
+  const data=button.dataset;
+  if(data.go)return go(data.go);
+  if(data.vocab){set=data.vocab;wordIndex=0;revealed=false;wordSet();}
+  if(data.flash){
+    const action=data.flash;
+    if(action==='reveal')revealed=!revealed;
+    else {wordIndex+=action==='next'?1:-1;revealed=false;}
+    renderFlash();
+    const replace=$('flash').querySelector('[data-flash="'+action+'"]');
+    (replace.disabled?$('flash').querySelector('[data-flash="reveal"]'):replace).focus();
+  }
+  if(data.deck){cueSet=data.deck;cueIndex=0;renderCue();resetTimer();}
+  if(data.cue){
+    cueIndex=(cueIndex+cueDeck().length+(data.cue==='next'?1:-1))%cueDeck().length;
+    renderCue();resetTimer();$('cue').querySelector('[data-cue="'+data.cue+'"]').focus();
+  }
+  if(data.verdict){
+    store.cueDone[cueDeck()[cueIndex][5]]=data.verdict;save();renderCue();
+    $('cue').querySelector('[data-verdict="'+data.verdict+'"]').focus();
+  }
+  if(data.check){
+    const {index,correct,reason}=checks.get(data.check);
+    const ok=index===Number(data.value);
+    button.parentElement.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    feedback(data.check,ok,(ok?'Correct. ':'Answer: '+correct+'. ')+reason);
+  }
+  if(data.sound!==undefined){
+    const group=button.parentElement,was=button.getAttribute('aria-pressed')==='true';
+    if(data.sound==='none')group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
+    else group.querySelector('[data-sound="none"]').setAttribute('aria-pressed','false');
+    button.setAttribute('aria-pressed',String(!was));
+    group.querySelectorAll('button').forEach(b=>b.classList.remove('correct','wrong'));
+  }
+  if(data.soundCheck){
+    const id=data.soundCheck,card=button.closest('[data-sound-id]');
+    const picked=[...card.querySelectorAll('[data-sound][aria-pressed="true"]')].map(b=>b.dataset.sound);
+    const {correct,tip,ipa}=soundChecks.get(id);
+    if(!picked.length){ const result=$('answer-'+id);result.textContent='Choose a sound or select No schwa first.';result.classList.add('wrong');result.hidden=false;return; }
+    const wanted=correct.length?correct.map(String):['none'];
+    const ok=picked.length===wanted.length&&wanted.every(v=>picked.includes(v));
+    card.querySelectorAll('[data-sound]').forEach(b=>{
+      b.classList.toggle('correct',wanted.includes(b.dataset.sound));
+      b.classList.toggle('wrong',picked.includes(b.dataset.sound)&&!wanted.includes(b.dataset.sound));
+    });
+    feedback(id,ok,(ok?'Correct. ':'Listen again. ')+(ipa?ipa+' ':'')+tip);
+  }
+});
+$('short-check').innerHTML=quiz(questions);
+for(const type of ['comprehension','language','grammar'])$('worksheet-'+type).innerHTML=quiz(worksheet[type]);
+for(const type of ['discussion','sentences'])$('worksheet-'+type).innerHTML=oralModels(worksheet[type]);
+$('schwa-words').innerHTML=soundMarkup(schwa.words);
+$('schwa-phrases').innerHTML=soundMarkup(schwa.phrases,true);
+$('schwa-shadow').innerHTML=schwa.shadow.map(([id,sentence,tip])=>'<div class="card"><h4>'+esc(sentence)+'</h4>'+audio(id)+'<details><summary>Rhythm tip</summary><p>'+esc(tip)+'</p></details></div>').join('');
+wordSet();renderCue();
+</script>
+</body>
+</html>
